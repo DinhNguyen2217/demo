@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHÒNG KHÁM NỤ CƯỜI - Quản Lý Khám Bệnh</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --primary-color: #007bff; --bg-light: #f8f9fa; }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        .navbar { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section-content { display: none; padding: 40px 0; flex: 1; }
+        .active-section { display: block; }
+        .hero-box { background: linear-gradient(135deg, #007bff, #00d2ff); color: white; padding: 60px; border-radius: 20px; text-align: center; }
+        .nav-link-custom { cursor: pointer; padding: 12px 15px; border-radius: 8px; transition: 0.3s; display: block; color: #333; text-decoration: none; }
+        .nav-link-custom:hover { background: #e9ecef; color: var(--primary-color); }
+        .doctor-card { border: none; border-radius: 15px; transition: 0.3s; overflow: hidden; }
+        .doctor-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        footer { background: #343a40; color: white; padding: 30px 0; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-light sticky-top">
+        <div class="container">
+            <button class="btn border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+                <i class="bi bi-list fs-3"></i> </button>
+            
+            <a class="navbar-brand fw-bold text-primary mx-auto" href="#" onclick="showSection('home')">
+                <i class="bi bi-hospital"></i> PHÒNG KHÁM NỤ CƯỜI
+            </a>
+
+            <div id="navAuth">
+                <button class="btn btn-primary fw-bold" onclick="authModalInstance.show()">Đăng Nhập</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold text-primary">DANH MỤC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <a class="nav-link-custom mb-2" onclick="showSection('home')"><i class="bi bi-house-door me-2"></i> Trang Chủ</a>
+            <a class="nav-link-custom mb-2" onclick="showSection('doctors')"><i class="bi bi-people me-2"></i> Danh Sách Bác Sĩ</a>
+            <a class="nav-link-custom mb-2" onclick="handleScheduleClick()"><i class="bi bi-calendar-week me-2"></i> Xem Lịch Bận Bác Sĩ</a>
+<a class="nav-link-custom mb-2" onclick="handleBookingClick()"><i class="bi bi-pencil-square me-2"></i> Đặt Lịch Khám</a>
+        </div>
+    </div>
+
+    <div id="homeSection" class="container section-content active-section">
+        <div class="hero-box shadow">
+            <h3 class="display-5 fw-bold">Chào Mừng Bạn Đến Với Phòng Khám Nụ Cười</h3>
+            <p class="lead">Chăm sóc sức khỏe tận tâm, uy tín và chuyên nghiệp.</p>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.3)">
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-light btn-lg fw-bold text-primary px-5 shadow" onclick="handleBookingClick()">ĐẶT LỊCH NGAY</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="doctorsSection" class="container section-content">
+        <h2 class="fw-bold text-center mb-5 text-primary">Đội Ngũ Bác Sĩ Chuyên Khoa</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card doctor-card shadow-sm h-100 p-4 text-center">
+                    <div class="mb-3"><i class="bi bi-person-circle fs-1 text-primary"></i></div>
+                    <h4 class="fw-bold">Bác sĩ NGUYÊN</h4>
+                    <p class="text-muted">Chuyên khoa: Nội tổng quát</p>
+                    <p class="small">Hơn 10 năm kinh nghiệm trong điều trị các bệnh lý nội khoa.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card doctor-card shadow-sm h-100 p-4 text-center">
+                    <div class="mb-3"><i class="bi bi-person-circle fs-1 text-success"></i></div>
+                    <h4 class="fw-bold">Bác sĩ SANG</h4>
+                    <p class="text-muted">Chuyên khoa: Răng Hàm Mặt</p>
+                    <p class="small">Chuyên gia về chỉnh nha và phục hình thẩm mỹ.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card doctor-card shadow-sm h-100 p-4 text-center">
+                    <div class="mb-3"><i class="bi bi-person-circle fs-1 text-info"></i></div>
+                    <h4 class="fw-bold">Bác sĩ KHÁNH</h4>
+                    <p class="text-muted">Chuyên khoa: Nhi khoa</p>
+                    <p class="small">Tận tâm và thấu hiểu tâm lý trẻ nhỏ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scheduleSection" class="container section-content">
+        <div class="card p-4 shadow-sm">
+            <h3 class="fw-bold mb-4 text-center text-primary">Khung Giờ Đã Có Người Đặt</h3>
+            <p class="text-center text-muted mb-4 small">Vui lòng né các khung giờ này khi đặt lịch mới.</p>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+<tr><th>Bác Sĩ</th><th>Ngày Khám</th><th>Giờ Khám</th><th>Trạng Thái</th></tr>
+                    </thead>
+                    <tbody id="busyScheduleTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookingSection" class="container section-content">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card p-4 shadow-sm border-0">
+                    <h5 class="fw-bold text-primary mb-3">Tạo Lịch Khám Mới</h5>
+                    <input type="text" id="pName" class="form-control mb-2" placeholder="Tên bệnh nhân">
+                    <input type="text" id="pPhone" class="form-control mb-2" placeholder="Số điện thoại">
+                    <select id="pDoctor" class="form-select mb-2">
+                        <option value="" disabled selected>-- Chọn bác sĩ --</option>
+                        <option value="NGUYÊN">Bác sĩ Nguyên</option>
+                        <option value="SANG">Bác sĩ Sang</option>
+                        <option value="KHÁNH">Bác sĩ Khánh</option>
+                    </select>
+                    <div class="row g-2 mb-3">
+                        <div class="col-7"><input type="date" id="pDate" class="form-control"></div>
+                        <div class="col-5">
+                            <select id="pTime" class="form-select">
+                                <option value="" disabled selected>Giờ</option>
+                                <option value="08:00">08:00</option><option value="09:00">09:00</option>
+                                <option value="14:00">14:00</option><option value="15:00">15:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="createAppointment()" class="btn btn-primary w-100 fw-bold py-2">XÁC NHẬN ĐẶT</button>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card p-4 shadow-sm border-0">
+                    <h5 class="fw-bold mb-3 text-primary">Lịch Sử Khám Của Bạn</h5>
+                    <div id="userAppointments"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold text-primary">PHÒNG KHÁM NỤ CƯỜI</h5>
+                    <p class="small">Gửi trọn niềm tin.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 text-center">
+                    <h5 class="fw-bold">LIÊN HỆ</h5>
+                    <p class="mb-1"><i class="bi bi-telephone-fill text-primary"></i> Hotline: 1900 1234</p>
+                    <p class="mb-0"><i class="bi bi-facebook text-primary"></i> <a href="#" class="text-white text-decoration-none">facebook.com/pknucuoi</a></p>
+</div>
+                <div class="col-md-4 text-md-end">
+                    <h5 class="fw-bold">ĐỊA CHỈ</h5>
+                    <p class="small mb-0"><i class="bi bi-geo-alt-fill text-primary"></i> 123 Đường Hạnh Phúc, TP. Đà Nẵng</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <p class="text-center small mb-0 text-muted">&copy; 2026 Bản quyền thuộc về Phòng Khám Nụ Cười</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4 border-0 shadow">
+            <h4 class="fw-bold text-center mb-4">THÀNH VIÊN</h4>
+            <input type="text" id="username" class="form-control mb-3 py-2" placeholder="Tên đăng nhập">
+            <input type="password" id="password" class="form-control mb-3 py-2" placeholder="Mật khẩu">
+            <button onclick="login()" class="btn btn-primary w-100 fw-bold mb-2">ĐĂNG NHẬP</button>
+            <button onclick="register()" class="btn btn-outline-success w-100">ĐĂNG KÝ</button>
+            <div id="authMessage" class="mt-2 text-center text-danger small"></div>
+        </div></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_URL = "http://127.0.0.1:8000/api/";
+        let authModalInstance;
+        let sidebarInstance;
+
+        window.onload = function() {
+            authModalInstance = new bootstrap.Modal(document.getElementById('authModal'));
+            sidebarInstance = new bootstrap.Offcanvas(document.getElementById('sidebarMenu'));
+            checkLoginState();
+        };
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active-section'));
+            document.getElementById(sectionId + 'Section').classList.add('active-section');
+            if(sidebarInstance) sidebarInstance.hide();
+        }
+
+        // Chặn xem lịch bận nếu chưa đăng nhập
+        function handleScheduleClick() {
+            if (!localStorage.getItem('loggedUser')) {
+                alert("Bạn cần Đăng Nhập để xem lịch bận của bác sĩ!");
+                authModalInstance.show();
+            } else {
+                showSection('schedule');
+                loadBusySchedule();
+            }
+        }
+
+        function handleBookingClick() {
+            if (!localStorage.getItem('loggedUser')) {
+                alert("Bạn cần Đăng Nhập để sử dụng chức năng Đặt Lịch!");
+                authModalInstance.show();
+            } else {
+                showSection('booking');
+                loadUserAppointments();
+            }
+        }
+
+        function checkLoginState() {
+            let user = localStorage.getItem('loggedUser');
+            let navAuth = document.getElementById('navAuth');
+            if (user) {
+navAuth.innerHTML = `<span class="me-2 fw-bold">Chào, ${user}</span><button onclick="logout()" class="btn btn-outline-danger btn-sm fw-bold">Thoát</button>`;
+            } else {
+                navAuth.innerHTML = `<button class="btn btn-primary fw-bold" onclick="authModalInstance.show()">Đăng Nhập</button>`;
+            }
+        }
+
+        async function login() {
+            let u = document.getElementById('username').value, p = document.getElementById('password').value;
+            let res = await fetch(API_URL + 'login/', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username: u, password: p}) });
+            let data = await res.json();
+            if(res.ok) { localStorage.setItem('loggedUser', data.username); location.reload(); } else alert(data.error);
+        }
+
+        function logout() { localStorage.removeItem('loggedUser'); location.reload(); }
+
+        async function loadBusySchedule() {
+            let res = await fetch(API_URL + 'appointments/');
+            let data = await res.json();
+            document.getElementById('busyScheduleTable').innerHTML = data.map(item => `
+                <tr><td class="fw-bold">Bác sĩ ${item.doctor_name}</td><td>${item.appointment_date}</td><td>${item.appointment_time}</td><td class="text-danger fw-bold">Đã bận</td></tr>
+            `).join('');
+        }
+
+        async function loadUserAppointments() {
+            let user = localStorage.getItem('loggedUser');
+            let res = await fetch(API_URL + `appointments/?user=${user}`);
+            let data = await res.json();
+            let container = document.getElementById('userAppointments');
+            container.innerHTML = data.length ? data.map(item => `
+                <div class="card mb-2 p-3 border-start border-primary border-4 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><h6 class="mb-0 fw-bold">${item.patient_name} - Bs. ${item.doctor_name}</h6><small class="text-muted">${item.appointment_date} | ${item.appointment_time}</small></div>
+                        <span class="badge ${item.status === 'pending' ? 'bg-warning text-dark' : 'bg-success'}">${item.status}</span>
+                        <button onclick="deleteAppointment(${item.id})" class="btn text-danger"><i class="bi bi-trash"></i></button>
+                    </div>
+                </div>`).join('') : "<p class='text-muted'>Bạn chưa có lịch hẹn nào.</p>";
+        }
+
+        async function createAppointment() {
+            let bodyData = {
+                patient_name: document.getElementById('pName').value, phone: document.getElementById('pPhone').value,
+                doctor_name: document.getElementById('pDoctor').value, appointment_date: document.getElementById('pDate').value,
+                appointment_time: document.getElementById('pTime').value, user_account: localStorage.getItem('loggedUser'), status: 'pending'
+};
+            let res = await fetch(API_URL + 'appointments/', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(bodyData) });
+            if(res.ok) { alert("Đặt lịch thành công!"); loadUserAppointments(); } else { let r = await res.json(); alert(r.error); }
+        }
+
+        async function deleteAppointment(id) {
+            if(confirm("Xóa lịch này?")) {
+                let res = await fetch(API_URL + `appointments/${id}/`, { method: 'DELETE' });
+                if(res.ok) loadUserAppointments();
+            }
+        }
+
+        async function register() {
+            let u = document.getElementById('username').value, p = document.getElementById('password').value;
+            let res = await fetch(API_URL + 'register/', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username: u, password: p}) });
+            let data = await res.json(); document.getElementById('authMessage').innerText = data.message || data.error;
+        }
+    </script>
+</body>
+</html>
