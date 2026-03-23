@@ -31,7 +31,21 @@
             border-left: 3px solid #da1f26;
             padding-left: 10px;
         }
+        /* Hiệu ứng rung cho icon điện thoại */
+@keyframes quick-alo-circle-anim {
+    0% { transform: rotate(0) scale(1) skew(1deg); }
+    10% { transform: rotate(-25deg) scale(1) skew(1deg); }
+    20% { transform: rotate(25deg) scale(1) skew(1deg); }
+    30% { transform: rotate(-25deg) scale(1) skew(1deg); }
+    40% { transform: rotate(25deg) scale(1) skew(1deg); }
+    50% { transform: rotate(0) scale(1) skew(1deg); }
+    100% { transform: rotate(0) scale(1) skew(1deg); }
+}
 
+.fa-phone-alt {
+    display: inline-block;
+    animation: quick-alo-circle-anim 1s infinite ease-in-out;
+}
         .nav-menu { list-style: none; display: flex; gap: 20px; font-size: 14px; text-transform: uppercase; font-weight: 600; margin: 0; padding: 0; }
         .nav-menu li { position: relative; } 
         .nav-menu li a { color: white; text-decoration: none; padding: 10px 0; display: block; }
@@ -173,7 +187,15 @@
         </ul>
         <div class="action-btns">
             <div class="btn-dat-hen btn-header" onclick="toggleBookingForm()">📅 ĐẶT HẸN</div>
-            <a href="tel:19006899" class="btn-phone btn-header">📞 1900 6899</a>
+            <a href="tel:19006899" style="text-decoration: none;">
+    <div class="hotline-box" style="background-color: #007bff; border-radius: 10px; padding: 10px 15px; display: inline-flex; align-items: center; color: white;">
+        <i class="fas fa-phone-alt" style="color: #ff3366; margin-right: 10px; font-size: 20px;"></i>
+        <div style="font-weight: bold; line-height: 1.2;">
+            <span style="font-size: 18px; display: block;">1900</span>
+            <span style="font-size: 18px; display: block;">6899</span>
+        </div>
+    </div>
+</a>
         </div>
     </div>
 
