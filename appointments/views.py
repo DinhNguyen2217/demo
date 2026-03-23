@@ -1,10 +1,12 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import Appointment
+from django.core.mail import send_mail
+from django.conf import settings
 
 def home_view(request):
     if request.method == "POST":
-        # 1. Lấy dữ liệu từ các ô nhập (dựa trên thuộc tính 'name' trong HTML)
+        # 1. Lấy dữ liệu từ Form
         gender = request.POST.get('gender')
         fullname = request.POST.get('fullname')
         phone = request.POST.get('phone')
@@ -13,9 +15,8 @@ def home_view(request):
         appointment_date = request.POST.get('appointment_date')
         note = request.POST.get('note')
         
-        # 2. Kiểm tra các trường bắt buộc (Họ tên và Số điện thoại)
+        # 2. Kiểm tra bắt buộc
         if fullname and phone:
-            # Xử lý ngày hẹn: Nếu khách không chọn, để giá trị None (Tránh lỗi định dạng ngày)
             if not appointment_date:
                 appointment_date = None
 
@@ -30,7 +31,31 @@ def home_view(request):
                 note=note
             )
             
-            # 4. Thông báo thành công (Để kích hoạt Popup Modal bạn đã làm)
+            # 4. GỬI EMAIL THÔNG BÁO (Gộp vào đây)
+            try:
+                subject = f"CÓ KHÁCH HÀNG MỚI: {fullname}"
+                message = f"""
+                Chào bạn, hệ thống Nha Khoa 5 Anh Em vừa nhận được lịch hẹn mới:
+                - Họ tên: {fullname}
+                - Số điện thoại: {phone}
+                - Dịch vụ: {service}
+                - Chi nhánh: {branch}
+                - Ngày hẹn: {appointment_date}
+                - Ghi chú: {note}
+                
+                Hãy gọi lại tư vấn ngay cho khách nhé!
+                """
+                send_mail(
+                    subject,
+                    message,
+                    settings.EMAIL_HOST_USER,
+                    ['lam_2251220242@dau.edu.vn'], # Email nhận thông báo
+                    fail_silently=False,
+                )
+                print("--- GỬI MAIL THÀNH CÔNG ---")
+            except Exception as e:
+                print(f"--- LỖI GỬI MAIL: {e} ---")
+
             messages.success(request, "Success")
             return redirect('home')
         else:
@@ -38,16 +63,9 @@ def home_view(request):
 
     return render(request, 'index.html')
 
-# --- HÀM MỚI THÊM VÀO ĐỂ HIỂN THỊ TRANG ĐỘI NGŨ BÁC SĨ ---
-def doctors_view(request):
-    """
-    Hàm này sẽ trả về giao diện danh sách bác sĩ kèm bằng cấp 
-    giống như mẫu Nha Khoa Kim bạn đã chọn.
-    """
-    return render(request, 'doctors.html')
-def doctors_view(request):
-    return render(request, 'doctors.html')
+# --- CÁC HÀM HIỂN THỊ TRANG KHÁC (GIỮ NGUYÊN) ---
 def doctors_page_view(request):
     return render(request, 'doctors.html')
+
 def price_list_view(request):
     return render(request, 'price_list.html')
